@@ -15,6 +15,15 @@
         <role>__restricted__</role>
       </visibility>
       <items>
+        <item type="jump" id="6">
+          <status>14</status>
+          <condition>
+            <type>django</type>
+            <value>form_option_rediriger_vers_un_autre_guichet</value>
+          </condition>
+          <mode>immediate</mode>
+          <set_marker_on_status>False</set_marker_on_status>
+        </item>
         <item type="webservice_call" id="1">
           <label>V&#233;rification du document</label>
           <method>GET</method>
@@ -527,6 +536,20 @@ Votre commande de document(s) attend d'&#234;tre r&#233;gl&#233;e et se trouve d
         </item>
       </items>
     </status>
+    <status>
+      <id>14</id>
+      <name>Redirig&#233; vers un autre guichet</name>
+      <colour>#FFCC66</colour>
+      <visibility />
+      <items>
+        <item type="register-comment" id="1">
+          <comment>&lt;p&gt;Le citoyen a &#233;t&#233; redirig&#233; vers un autre guichet : {{ form_option_url_autre_guichet }}&lt;/p&gt;</comment>
+        </item>
+        <item type="redirect_to_url" id="2">
+          <url>{{ form_option_url_autre_guichet }}</url>
+        </item>
+      </items>
+    </status>
   </possible_status>
   <global_actions>
     <action>
@@ -785,6 +808,34 @@ Votre commande de document(s) attend d'&#234;tre r&#233;gl&#233;e et se trouve d
           <anonymise type="str">no</anonymise>
           <display_mode type="str">pre</display_mode>
           <id type="str">df66fab4-16f7-45a8-b256-799be4adabc3</id>
+        </field>
+        <field>
+          <type>subtitle</type>
+          <label type="str">Redirection vers un autre guichet</label>
+          <display_locations>
+            <item>validation</item>
+            <item>summary</item>
+          </display_locations>
+          <id type="str">5918fa4e-ba78-449d-941b-eee563e94e12</id>
+        </field>
+        <field>
+          <type>bool</type>
+          <label type="str">Rediriger vers un autre guichet</label>
+          <required type="str">optional</required>
+          <hint type="str">&lt;p&gt;Si cette option est coch&#233;e, le citoyen est redirig&#233;, d&#232;s la premi&#232;re page du formulaire, vers l'URL ci-dessous (par exemple le guichet d'un autre fournisseur).&lt;/p&gt;</hint>
+          <varname type="str">rediriger_vers_un_autre_guichet</varname>
+          <display_locations />
+          <id type="str">1ba489ca-b6be-4d2a-b14b-81607a56b0d9</id>
+        </field>
+        <field>
+          <type>string</type>
+          <label type="str">URL de l'autre guichet</label>
+          <required type="str">optional</required>
+          <hint type="str">URL vers laquelle le citoyen est redirig&#233; lorsque l'option &#171; Rediriger vers un autre guichet &#187; est coch&#233;e (https://...).</hint>
+          <varname type="str">url_autre_guichet</varname>
+          <display_locations />
+          <anonymise type="str">no</anonymise>
+          <id type="str">0d5f3d42-4534-4267-ab7e-858e67b4e541</id>
         </field>
       </fields>
     </formdef>

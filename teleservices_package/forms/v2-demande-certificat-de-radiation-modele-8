@@ -81,8 +81,20 @@
       <id type="str">34</id>
     </field>
     <field>
+      <type>computed</type>
+      <label type="str">Redirection vers un autre guichet</label>
+      <varname type="str">redirection_autre_guichet</varname>
+      <value_template type="str">{% if form_option_rediriger_vers_un_autre_guichet and form_var_mode_delivrance_raw != "mondossier" %}True{% else %}False{% endif %}</value_template>
+      <freeze_on_initial_value type="bool">False</freeze_on_initial_value>
+      <id type="str">664a749b-205e-4c0c-8084-7f667a7d86ed</id>
+    </field>
+    <field>
       <type>page</type>
       <label type="str">Radiation</label>
+      <condition>
+        <type>django</type>
+        <value>form_var_redirection_autre_guichet != "True"</value>
+      </condition>
       <post_conditions>
         <post_condition>
           <condition>
@@ -112,6 +124,10 @@
     <field>
       <type>page</type>
       <label type="str">Dernier lieu de domicile en Belgique avant radiation</label>
+      <condition>
+        <type>django</type>
+        <value>form_var_redirection_autre_guichet != "True"</value>
+      </condition>
       <post_conditions>
         <post_condition>
           <condition>
@@ -152,6 +168,10 @@
     <field>
       <type>page</type>
       <label type="str">Informations compl&#233;mentaires</label>
+      <condition>
+        <type>django</type>
+        <value>form_var_redirection_autre_guichet != "True"</value>
+      </condition>
       <id type="str">20</id>
     </field>
     <field>
@@ -215,7 +235,7 @@
       <label type="str">Donn&#233;es de la personne concern&#233;e</label>
       <condition>
         <type>django</type>
-        <value>form_var_rb_concerne_raw == "tiers"</value>
+        <value>form_var_redirection_autre_guichet != "True" and form_var_rb_concerne_raw == "tiers"</value>
       </condition>
       <post_conditions>
         <post_condition>
@@ -470,6 +490,10 @@
     <field>
       <type>page</type>
       <label type="str">Donn&#233;es du demandeur</label>
+      <condition>
+        <type>django</type>
+        <value>form_var_redirection_autre_guichet != "True"</value>
+      </condition>
       <post_conditions>
         <post_condition>
           <condition>
@@ -775,6 +799,10 @@
     <field>
       <type>page</type>
       <label type="str">Prix de la d&#233;marche</label>
+      <condition>
+        <type>django</type>
+        <value>form_var_redirection_autre_guichet != "True"</value>
+      </condition>
       <id type="str">29</id>
     </field>
     <field>

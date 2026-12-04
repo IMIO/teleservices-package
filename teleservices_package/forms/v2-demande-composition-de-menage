@@ -156,6 +156,14 @@
       <id type="str">101</id>
     </field>
     <field>
+      <type>computed</type>
+      <label type="str">Redirection vers un autre guichet</label>
+      <varname type="str">redirection_autre_guichet</varname>
+      <value_template type="str">{% if form_option_rediriger_vers_un_autre_guichet and form_var_mode_delivrance_raw != "mondossier" %}True{% else %}False{% endif %}</value_template>
+      <freeze_on_initial_value type="bool">False</freeze_on_initial_value>
+      <id type="str">4a509d1d-4a47-40c2-9c5a-0237c1a7845b</id>
+    </field>
+    <field>
       <type>item</type>
       <label type="str">Le document est destin&#233; &#224;</label>
       <condition>
@@ -191,7 +199,7 @@
       <label type="str">Lien avec la personne concern&#233;e</label>
       <condition>
         <type>django</type>
-        <value>form_var_rb_concerne_raw == 'tiers'</value>
+        <value>form_var_redirection_autre_guichet != "True" and form_var_rb_concerne_raw == 'tiers'</value>
       </condition>
       <id type="str">6</id>
     </field>
@@ -246,7 +254,7 @@
       <label type="str">Destination du document</label>
       <condition>
         <type>django</type>
-        <value>form_var_mode_delivrance_raw == 'commune' or form_var_rb_concerne_raw == 'tiers'</value>
+        <value>form_var_redirection_autre_guichet != "True" and form_var_mode_delivrance_raw == 'commune' or form_var_redirection_autre_guichet != "True" and form_var_rb_concerne_raw == 'tiers'</value>
       </condition>
       <id type="str">84</id>
     </field>
@@ -361,6 +369,10 @@
     <field>
       <type>page</type>
       <label type="str">Donn&#233;es de la personne concern&#233;e</label>
+      <condition>
+        <type>django</type>
+        <value>form_var_redirection_autre_guichet != "True"</value>
+      </condition>
           <condition>
             <type>django</type>
         <value>form_var_rb_concerne_raw == "tiers"</value>
@@ -586,7 +598,7 @@
       <label type="str">Donn&#233;es du demandeur</label>
       <condition>
         <type>django</type>
-        <value>form_var_mode_delivrance_raw == 'commune' or form_var_rb_concerne_raw == 'tiers'</value>
+        <value>form_var_redirection_autre_guichet != "True" and form_var_mode_delivrance_raw == 'commune' or form_var_redirection_autre_guichet != "True" and form_var_rb_concerne_raw == 'tiers'</value>
       </condition>
       <id type="str">53</id>
     </field>
@@ -878,7 +890,7 @@
       <label type="str">Prix de la d&#233;marche</label>
       <condition>
         <type>django</type>
-        <value>form_option_rendre_la_delivrance_automatique_des_documents_payante or form_var_mode_delivrance_raw != "mondossier"</value>
+        <value>form_var_redirection_autre_guichet != "True" and form_option_rendre_la_delivrance_automatique_des_documents_payante or form_var_redirection_autre_guichet != "True" and form_var_mode_delivrance_raw != "mondossier"</value>
       </condition>
       <id type="str">89</id>
     </field>

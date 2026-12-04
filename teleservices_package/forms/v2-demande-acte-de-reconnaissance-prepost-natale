@@ -127,6 +127,14 @@
       <id type="str">92</id>
     </field>
     <field>
+      <type>computed</type>
+      <label type="str">Redirection vers un autre guichet</label>
+      <varname type="str">redirection_autre_guichet</varname>
+      <value_template type="str">{% if form_option_rediriger_vers_un_autre_guichet and form_var_mode_delivrance_raw != "mondossier" %}True{% else %}False{% endif %}</value_template>
+      <freeze_on_initial_value type="bool">False</freeze_on_initial_value>
+      <id type="str">4de5a978-276f-44a4-90b4-ed13b24ba235</id>
+    </field>
+    <field>
       <type>item</type>
       <label type="str">Le document est destin&#233; &#224;</label>
       <condition>
@@ -162,7 +170,7 @@
       <label type="str">Liste des actes disponibles</label>
       <condition>
         <type>django</type>
-        <value>imio_wcs_baec and session_user|is_strong_authentication and form_var_mode_de_delivrance_or_redirection_automatique == "True"</value>
+        <value>form_var_redirection_autre_guichet != "True" and imio_wcs_baec and session_user|is_strong_authentication and form_var_mode_de_delivrance_or_redirection_automatique == "True"</value>
       </condition>
       <id type="str">78</id>
     </field>
@@ -250,7 +258,7 @@
       <label type="str">Document souhait&#233;</label>
       <condition>
         <type>django</type>
-        <value>not form_var_baec_document_select_migration_command</value>
+        <value>form_var_redirection_autre_guichet != "True" and not form_var_baec_document_select_migration_command</value>
       </condition>
       <id type="str">4</id>
     </field>
@@ -427,7 +435,7 @@
       <label type="str">Destination du document</label>
       <condition>
         <type>django</type>
-        <value>form_var_mode_delivrance_raw == "commune"</value>
+        <value>form_var_redirection_autre_guichet != "True" and form_var_mode_delivrance_raw == "commune"</value>
       </condition>
       <id type="str">51</id>
     </field>
@@ -551,7 +559,7 @@
       <label type="str">Donn&#233;es de la personne concern&#233;e par l'acte</label>
       <condition>
         <type>django</type>
-        <value>form_var_mode_delivrance_raw == "commune"</value>
+        <value>form_var_redirection_autre_guichet != "True" and form_var_mode_delivrance_raw == "commune"</value>
       </condition>
       <id type="str">14</id>
     </field>
@@ -840,7 +848,7 @@
       <label type="str">Donn&#233;es du demandeur</label>
       <condition>
         <type>django</type>
-        <value>form_var_personne_concernee == "Autre" and form_var_mode_delivrance_raw == "commune" or form_var_personne_concernee == "Mon enfant" and form_var_mode_delivrance_raw == "commune"</value>
+        <value>form_var_redirection_autre_guichet != "True" and form_var_personne_concernee == "Autre" and form_var_mode_delivrance_raw == "commune" or form_var_redirection_autre_guichet != "True" and form_var_personne_concernee == "Mon enfant" and form_var_mode_delivrance_raw == "commune"</value>
       </condition>
       <id type="str">34</id>
     </field>
@@ -1131,7 +1139,7 @@
       <label type="str">Prix de la d&#233;marche</label>
       <condition>
         <type>django</type>
-        <value>form_option_rendre_la_delivrance_automatique_des_documents_payante or form_var_mode_delivrance_raw != "mondossier"</value>
+        <value>form_var_redirection_autre_guichet != "True" and form_option_rendre_la_delivrance_automatique_des_documents_payante or form_var_redirection_autre_guichet != "True" and form_var_mode_delivrance_raw != "mondossier"</value>
       </condition>
       <id type="str">56</id>
     </field>

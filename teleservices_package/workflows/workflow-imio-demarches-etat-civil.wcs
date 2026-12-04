@@ -95,6 +95,15 @@
             <value>form_var_rb_concerne_raw == 'tiers'</value>
           </condition>
         </item>
+        <item type="jump" id="14">
+          <status>44</status>
+          <condition>
+            <type>django</type>
+            <value>form_option_rediriger_vers_un_autre_guichet and form_var_mode_delivrance_raw != "mondossier"</value>
+          </condition>
+          <mode>immediate</mode>
+          <set_marker_on_status>False</set_marker_on_status>
+        </item>
         <item type="jump" id="3">
           <status>32</status>
           <condition>
@@ -1921,6 +1930,20 @@ Votre commande de document(s) attend d'&#234;tre r&#233;gl&#233;e et se trouve d
         </item>
       </items>
     </status>
+    <status>
+      <id>44</id>
+      <name>Redirig&#233; vers un autre guichet</name>
+      <colour>#FFCC66</colour>
+      <visibility />
+      <items>
+        <item type="register-comment" id="1">
+          <comment>&lt;p&gt;Le citoyen a &#233;t&#233; redirig&#233; vers un autre guichet : {{ form_option_url_autre_guichet }}&lt;/p&gt;</comment>
+        </item>
+        <item type="redirect_to_url" id="2">
+          <url>{{ form_option_url_autre_guichet }}</url>
+        </item>
+      </items>
+    </status>
   </possible_status>
   <global_actions>
     <action>
@@ -2142,6 +2165,25 @@ Votre commande de document(s) attend d'&#234;tre r&#233;gl&#233;e et se trouve d
           <varname type="str">restreindre_aux_demandes_personnelles</varname>
           <display_locations />
           <id type="str">09d5f10d-51d2-4a6f-82f2-c11b4df38dec</id>
+        </field>
+        <field>
+          <type>bool</type>
+          <label type="str">Rediriger vers un autre guichet</label>
+          <required type="str">optional</required>
+          <hint type="str">&lt;p&gt;Si cette option est coch&#233;e, le citoyen qui ne choisit pas &#171; Je souhaite r&#233;cup&#233;rer directement le document PDF &#187; est redirig&#233; apr&#232;s la premi&#232;re page du formulaire vers l'URL ci-dessous (par exemple le guichet d'un autre fournisseur). Pour le certificat de radiation (mod&#232;le 8), la redirection est syst&#233;matique.&lt;/p&gt;</hint>
+          <varname type="str">rediriger_vers_un_autre_guichet</varname>
+          <display_locations />
+          <id type="str">9f389315-e1a7-4a51-9bce-c23e16360aee</id>
+        </field>
+        <field>
+          <type>string</type>
+          <label type="str">URL de l'autre guichet</label>
+          <required type="str">optional</required>
+          <hint type="str">URL vers laquelle le citoyen est redirig&#233; lorsque l'option &#171; Rediriger vers un autre guichet &#187; est coch&#233;e (https://...).</hint>
+          <varname type="str">url_autre_guichet</varname>
+          <display_locations />
+          <anonymise type="str">no</anonymise>
+          <id type="str">30e7a31b-839b-4498-9cf3-c3b2dbca345f</id>
         </field>
         <field>
           <type>item</type>

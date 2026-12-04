@@ -133,6 +133,14 @@
     </field>
     <field>
       <type>computed</type>
+      <label type="str">Redirection vers un autre guichet</label>
+      <varname type="str">redirection_autre_guichet</varname>
+      <value_template type="str">{% if form_option_rediriger_vers_un_autre_guichet and form_var_mode_delivrance_raw != "mondossier" %}True{% else %}False{% endif %}</value_template>
+      <freeze_on_initial_value type="bool">False</freeze_on_initial_value>
+      <id type="str">e3357d99-4b30-4ff3-b5f9-8618751614af</id>
+    </field>
+    <field>
+      <type>computed</type>
       <label type="str">Mode de d&#233;livrance ou redirection automatique</label>
       <varname type="str">mode_de_delivrance_or_redirection_automatique</varname>
       <value_template type="str">{% if form_var_mode_delivrance_raw != 'commune' %}True{% else %}False{% endif %}</value_template>
@@ -174,7 +182,7 @@
       <label type="str">Liste des actes disponibles</label>
       <condition>
         <type>django</type>
-        <value>imio_wcs_baec and form_var_rb_concerne_raw == 'moi' and session_user|is_strong_authentication and form_var_mode_de_delivrance_or_redirection_automatique == "True"</value>
+        <value>form_var_redirection_autre_guichet != "True" and imio_wcs_baec and form_var_rb_concerne_raw == 'moi' and session_user|is_strong_authentication and form_var_mode_de_delivrance_or_redirection_automatique == "True"</value>
       </condition>
       <id type="str">67</id>
     </field>
@@ -262,7 +270,7 @@
       <label type="str">Document souhait&#233;</label>
       <condition>
         <type>django</type>
-        <value>not form_var_baec_document_select_migration_command</value>
+        <value>form_var_redirection_autre_guichet != "True" and not form_var_baec_document_select_migration_command</value>
       </condition>
       <id type="str">70</id>
     </field>
@@ -380,7 +388,7 @@
       <label type="str">Relation avec la personne concern&#233;e</label>
       <condition>
         <type>django</type>
-        <value>form_var_rb_concerne_raw == 'tiers'</value>
+        <value>form_var_redirection_autre_guichet != "True" and form_var_rb_concerne_raw == 'tiers'</value>
       </condition>
       <id type="str">8</id>
     </field>
@@ -502,7 +510,7 @@
       <label type="str">Destination du document</label>
       <condition>
         <type>django</type>
-        <value>not form_var_baec_document_type and not form_var_baec_document_select</value>
+        <value>form_var_redirection_autre_guichet != "True" and not form_var_baec_document_type and not form_var_baec_document_select</value>
       </condition>
       <id type="str">31</id>
     </field>
@@ -652,7 +660,7 @@
       <label type="str">Donn&#233;es de la personne concern&#233;e</label>
       <condition>
         <type>django</type>
-        <value>form_var_rb_concerne_raw == "tiers"</value>
+        <value>form_var_redirection_autre_guichet != "True" and form_var_rb_concerne_raw == "tiers"</value>
       </condition>
       <id type="str">40</id>
     </field>
@@ -921,7 +929,7 @@
       <label type="str">Donn&#233;es du demandeur</label>
       <condition>
         <type>django</type>
-        <value>not form_var_baec_document_type and not form_var_baec_document_select</value>
+        <value>form_var_redirection_autre_guichet != "True" and not form_var_baec_document_type and not form_var_baec_document_select</value>
       </condition>
       <id type="str">11</id>
     </field>
@@ -1224,7 +1232,7 @@
       <label type="str">Prix de la d&#233;marche</label>
       <condition>
         <type>django</type>
-        <value>form_option_rendre_la_delivrance_automatique_des_documents_payante or form_var_mode_delivrance_raw != "mondossier"</value>
+        <value>form_var_redirection_autre_guichet != "True" and form_option_rendre_la_delivrance_automatique_des_documents_payante or form_var_redirection_autre_guichet != "True" and form_var_mode_delivrance_raw != "mondossier"</value>
       </condition>
       <id type="str">36</id>
     </field>
