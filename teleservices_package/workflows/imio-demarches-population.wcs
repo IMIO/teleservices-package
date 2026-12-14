@@ -1715,17 +1715,30 @@ Votre commande de document(s) attend d'&#234;tre r&#233;gl&#233;e et se trouve d
       <id>8</id>
       <name>Ajouter un fichier</name>
       <items>
-        <item type="addattachment" id="1">
+        <item type="form" id="1">
           <by>
             <item role_id="_submitter">_submitter</item>
             <item role_id="_receiver">_receiver</item>
           </by>
-          <required>False</required>
-          <title>Transf&#233;rer un fichier</title>
-          <display_title>True</display_title>
-          <button_label>Transf&#233;rer un fichier</button_label>
-          <display_button>True</display_button>
-          <attach_to_history>True</attach_to_history>
+          <varname>ajouter_un_fichier</varname>
+          <hide_submit_button>False</hide_submit_button>
+          <include_in_form_history>True</include_in_form_history>
+          <formdef>
+            <name>-</name>
+            <fields>
+              <field>
+                <type>file</type>
+                <label type="str">Transf&#233;rer un fichier</label>
+                <required type="str">required</required>
+                <varname type="str">fichier</varname>
+                <display_locations />
+                <anonymise type="str">final</anonymise>
+                <automatic_image_resize type="bool">False</automatic_image_resize>
+                <storage type="str">default</storage>
+                <id type="str">b3088ee1-8a75-42a8-89ef-70a45f80485a</id>
+              </field>
+            </fields>
+          </formdef>
         </item>
       </items>
       <triggers>
