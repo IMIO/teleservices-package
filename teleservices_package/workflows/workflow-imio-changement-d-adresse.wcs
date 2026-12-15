@@ -82,7 +82,7 @@
           <status>accepted</status>
           <condition>
             <type>django</type>
-            <value>form_option_prix_par_adulte_autre_commune == 0 and form_option_prix_par_adulte_concerne_si_emmenagement_intramuros == 0</value>
+            <value>form_var_wf_total_commande|decimal == 0</value>
           </condition>
           <mode>immediate</mode>
           <set_marker_on_status>False</set_marker_on_status>
